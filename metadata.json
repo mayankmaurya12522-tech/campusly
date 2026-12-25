@@ -1,0 +1,6 @@
+{
+  "name": "CampusConnect",
+  "description": "Your College. Your People. One Connection. A real-time college messaging and social platform with groups, WebRTC calling, 24-hour status, campus community, and optional AI study assistance.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

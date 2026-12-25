@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-50: #eef0ff;
+  --color-brand-100: #dfe3ff;
+  --color-brand-200: #c3c9fe;
+  --color-brand-500: #4c5ee0;
+  --color-brand-600: #3b4cca;
+  --color-brand-700: #2f3da8;
+  --color-brand-400: #6e7ff3;
+}
+
+:root {
+  --cc-canvas: #f7f8fa;
+  --cc-surface: #ffffff;
+  --cc-surface-muted: #f1f3f7;
+  --cc-border: #e5e7eb;
+  --cc-text: #111827;
+  --cc-text-muted: #64748b;
+}
+
+.dark {
+  --cc-canvas: #0e1117;
+  --cc-surface: #161b22;
+  --cc-surface-muted: #1f2631;
+  --cc-border: #2a313c;
+  --cc-text: #f3f4f6;
+  --cc-text-muted: #9ca3af;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--cc-canvas);
+    color: var(--cc-text);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #3b4cca;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars */
+.cc-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.cc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cc-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+.cc-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+@keyframes cc-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-cc-in {
+  animation: cc-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cc-in {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
